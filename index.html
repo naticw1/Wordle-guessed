@@ -1,0 +1,167 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .main {
+        background: white;
+        width: 100%;
+        max-width: 600px;
+        padding: 24px;
+        border-radius: 12px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="main">
+      <h1>Choose file that contains all Wordle's possible words</h1>
+      <input type="file" class="input-file" />
+      <div class="message"></div>
+      <pre class="text-file"></pre>
+    </div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordle Helper</title>
+    <style>
+      body {
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 0;
+        font-family: system-ui, sans-serif;
+      }
+
+      .main {
+        background: white;
+        width: 100%;
+        max-width: 600px;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      label {
+        font-weight: bold;
+        margin-top: 8px;
+      }
+
+      input[type="text"],
+      input[type="file"],
+      button {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        width: 100%;
+      }
+
+      button {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        background: #4338ca;
+      }
+
+      .message {
+        padding: 10px;
+        background: #eef2ff;
+        border-left: 4px solid #4f46e5;
+        border-radius: 6px;
+        min-height: 1.5em;
+      }
+
+      .text-file {
+        background: #111;
+        color: #0f0;
+        padding: 16px;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+        font-size: 0.9rem;
+        white-space: pre-wrap;
+      }
+
+      .inputs-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <h1>Wordle Helper</h1>
+
+      <div class="inputs-group">
+        <label for="file-input">Load Word List (optional local storage)</label>
+        <input type="file" id="file-input" class="input-file" />
+      </div>
+
+      <div class="inputs-group">
+        <label for="end-word">Enter your guessed word:</label>
+        <input
+          type="text"
+          id="end-word"
+          placeholder="e.g., rough"
+          maxlength="5"
+        />
+      </div>
+
+      <div class="inputs-group">
+        <label for="pattern">Enter feedback pattern (g/y/b):</label>
+        <input
+          type="text"
+          id="pattern"
+          placeholder="e.g., b b b g g"
+          maxlength="9"
+        />
+      </div>
+
+      <button id="run-btn">Find Possible Words</button>
+
+      <div class="message" id="message">
+        Load a word list or provide one to start.
+      </div>
+
+      <pre class="text-file" id="results"></pre>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
