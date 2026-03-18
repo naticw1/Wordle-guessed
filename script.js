@@ -1,71 +1,41 @@
-import { getWords } from "./words.js";
+import { message, getWords, showMessage } from "./readTextFile.js";
 
 //DOM variables
 const inputFile = document.querySelector(".input-file");
 const outputFile = document.querySelector(".text-file");
-const message = document.querySelector(".message");
 
 //Wordle words
 let text = "";
-const pattern = "b g g y y";
-const endWord = "prism";
+// const pattern = "b g g g g ";
+// const endWord = "AMPLY";
 inputFile.addEventListener("change", handleFileInput);
 
-async function runWordleFirstWord(pattern, endWord) {
-  const words = await getWords();
-  wordleHandle(words, pattern, endWord.toLowerCase());
-}
-
-runWordleFirstWord(pattern, endWord);
 // const words = await getWords();
 
 // wordleHandle(words, pattern, endWord.toLowerCase());
 
-//------For uploading file------
-function handleFileInput(event) {
-  const file = event.target.files[0];
-  outputFile.textContent = "";
-  message.textContent = "";
-  if (!file) {
-    showMessage("File does not exist, please try again", "error");
-  }
+function createRegExpr(paternLetters, endWord) {
+  //marks the begging of the regular expression
+  let regExp = "^";
 
-  const fileReader = new FileReader();
-
-  //this is asyn handling
-  fileReader.onload = () => {
-    outputFile.textContent = fileReader.result;
-    text = fileReader.result;
-
-    const words = text
-      .trim()
-      .split(/\r?\n/)
-      .map((w) => w.toLowerCase());
-    // console.log(text);
-
-    //e.g.: text, 'g b b g g', 'dough'
-    wordleHandle(words, pattern, endWord.toLowerCase());
-  };
-
-  fileReader.onerror = () => {
-    showMessage("error of oppening the file", "error");
-  };
-  fileReader.readAsText(file);
-
-  //this is mistake because of asyn loading
-  // console.log(fileReader.result);
-}
-
-function showMessage(msg, type) {
-  message.textContent = msg;
-  message.style.color = type === "error" ? "red" : "green";
+  //getting pattern-array reg expression
+  paternLetters.forEach((letter, i) => {
+    if (letter === "g") {
+      regExp += endWord[i];
+    } else {
+      regExp += ".";
+    }
+  });
+  // to mark end of the word
+  regExp += "$";
+  return RegExp(regExp);
 }
 
 function wordleHandle(words, pattern, endWord) {
   //variables
-  const greens = [];
-  const yellows = [];
-  const blacks = new Set();
+  const greens = []; // right letters in the right place
+  const yellows = []; // no in the right position
+  const blacks = new Set(); //letters that are not in word
   const patternSplited = pattern.trim().split(" ");
   console.log(patternSplited);
   console.log(endWord);
@@ -75,6 +45,7 @@ function wordleHandle(words, pattern, endWord) {
     if (p === "g") {
       greens[i] = endWord[i];
     } else if (p === "y") {
+      // note position and leter as a pair
       yellows.push({ letter: endWord[i], index: i });
     } else if (p === "b") {
       blacks.add(endWord[i]);
@@ -128,19 +99,45 @@ function wordleHandle(words, pattern, endWord) {
   console.log("Words that possibly used:", result);
 }
 
-function createRegExpr(paternLetters, endWord) {
-  //marks the begging of the regular expression
-  let regExp = "^";
+// main func
+async function runWordleFirstWord(pattern, endWord) {
+  const words = await getWords();
+  wordleHandle(words, pattern, endWord.toLowerCase());
+}
 
-  //getting pattern-array reg expression
-  paternLetters.forEach((letter, i) => {
-    if (letter === "g") {
-      regExp += endWord[i];
-    } else {
-      regExp += ".";
-    }
-  });
-  // to mark end of the word
-  regExp += "$";
-  return RegExp(regExp);
+runWordleFirstWord(pattern, endWord);
+
+//------For uploading file------ (if user wants to upload his own file )
+function handleFileInput(event) {
+  const file = event.target.files[0];
+  outputFile.textContent = "";
+  message.textContent = "";
+  if (!file) {
+    showMessage("File does not exist, please try again", "error");
+  }
+
+  const fileReader = new FileReader();
+
+  //this is asyn handling
+  fileReader.onload = () => {
+    outputFile.textContent = fileReader.result;
+    text = fileReader.result;
+
+    const words = text
+      .trim()
+      .split(/\r?\n/)
+      .map((w) => w.toLowerCase());
+    // console.log(text);
+
+    //e.g.: wordle-words, 'g b b g g', 'dough'
+    wordleHandle(words, pattern, endWord.toLowerCase());
+  };
+
+  fileReader.onerror = () => {
+    showMessage("error of oppening the file", "error");
+  };
+  fileReader.readAsText(file);
+
+  //this is mistake because of asyn loading
+  // console.log(fileReader.result);
 }
